@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智学伴 · 校园学习助手</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ============ 侧边栏 ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">智</div>
+      <div class="brand-text">
+        <strong>智学伴</strong>
+        <span>校园学习助手</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">学习空间</div>
+      <a class="nav-item active" data-view="dashboard" href="#dashboard">
+        <span class="nav-icon">⌂</span><span>学习概览</span>
+      </a>
+      <a class="nav-item" data-view="chat" href="#chat">
+        <span class="nav-icon">✦</span><span>智能问答</span>
+      </a>
+      <a class="nav-item" data-view="notes" href="#notes">
+        <span class="nav-icon">≡</span><span>笔记总结</span>
+      </a>
+      <a class="nav-item" data-view="outline" href="#outline">
+        <span class="nav-icon">☰</span><span>复习提纲</span>
+      </a>
+      <a class="nav-item" data-view="mistakes" href="#mistakes">
+        <span class="nav-icon">◎</span><span>错题精炼</span>
+      </a>
+      <a class="nav-item" data-view="quiz" href="#quiz">
+        <span class="nav-icon">✎</span><span>刷题练习</span>
+      </a>
+
+      <div class="nav-label">我的</div>
+      <a class="nav-item" data-view="history" href="#history">
+        <span class="nav-icon">◷</span><span>学习记录</span>
+      </a>
+      <a class="nav-item" data-view="settings" href="#settings">
+        <span class="nav-icon">⚙</span><span>设置</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="mode-badge" id="modeBadge">
+        <span class="mode-dot"></span>
+        <span id="modeText">演示模式</span>
+      </div>
+      <p>基于大语言模型的<br>个性化学习辅助系统</p>
+    </div>
+  </aside>
+
+  <!-- ============ 主内容 ============ -->
+  <main class="main">
+
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <button class="back-btn" id="backBtn" aria-label="返回首页" title="返回首页" style="display:none">←</button>
+      <div class="page-title">
+        <h1 id="pageTitle">学习概览</h1>
+        <p id="pageSubtitle">早上好，今天也要元气满满地学习</p>
+      </div>
+      <div class="topbar-right">
+        <div class="streak-chip" title="连续学习天数">🔥 <span id="streakNum">0</span> 天</div>
+        <button class="login-chip" id="loginBtn" title="登录后启用真实 AI 答题">登录开启 AI</button>
+        <div class="user-box" id="userBox" style="display:none">
+          <span class="user-name" id="userName">学习者</span>
+          <button class="avatar" id="logoutBtn" title="点击退出登录">学</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+
+      <!-- ---------- 学习概览 ---------- -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-tag">AI 驱动的智能学习</span>
+            <h2>让每一个学习问题<br>都有清晰的答案</h2>
+            <p>遇到问题随时提问，笔记一键提炼重点，复习提纲自动生成。<br>智学伴用人工智能，陪你把书读薄、把知识学透。</p>
+            <button class="btn btn-light" data-goto="chat">开始提问 →</button>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+            <div class="hero-core">✦</div>
+            <div class="chip chip-a">问答</div>
+            <div class="chip chip-b">总结</div>
+            <div class="chip chip-c">提纲</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">✦</div>
+            <div class="stat-info"><span>累计提问</span><strong id="statChat">0</strong></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">≡</div>
+            <div class="stat-info"><span>笔记总结</span><strong id="statNotes">0</strong></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon teal">☰</div>
+            <div class="stat-info"><span>生成提纲</span><strong id="statOutline">0</strong></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber">✎</div>
+            <div class="stat-info"><span>练习题目</span><strong id="statQuiz">0</strong></div>
+          </div>
+        </div>
+
+        <h3 class="section-heading">快捷功能</h3>
+        <div class="feature-grid">
+          <div class="feature-card" data-goto="chat">
+            <div class="feature-icon blue">✦</div>
+            <h4>智能问答</h4>
+            <p>任何不懂的知识点，用大白话讲给你听</p>
+            <span class="feature-link">立即使用 →</span>
+          </div>
+          <div class="feature-card" data-goto="notes">
+            <div class="feature-icon purple">≡</div>
+            <h4>笔记总结</h4>
+            <p>粘贴长篇笔记，自动提炼核心要点</p>
+            <span class="feature-link">立即使用 →</span>
+          </div>
+          <div class="feature-card" data-goto="outline">
+            <div class="feature-icon teal">☰</div>
+            <h4>复习提纲</h4>
+            <p>输入科目主题，生成结构化复习框架</p>
+            <span class="feature-link">立即使用 →</span>
+          </div>
+          <div class="feature-card" data-goto="mistakes">
+            <div class="feature-icon amber">◎</div>
+            <h4>错题精炼</h4>
+            <p>错题逐个击破，归纳考点与易错点</p>
+            <span class="feature-link">立即使用 →</span>
+          </div>
+        </div>
+
+        <h3 class="section-heading">最近学习</h3>
+        <div class="recent-card" id="recentList">
+          <div class="empty-inline">还没有学习记录，从一次提问开始吧 ✦</div>
+        </div>
+      </section>
+
+      <!-- ---------- 智能问答 ---------- -->
+      <section class="view" id="view-chat">
+        <div class="tool-layout">
+          <div class="chat-panel">
+            <div class="chat-header">
+              <div class="chat-title"><span class="online-dot"></span> 学习答疑助手</div>
+              <button class="text-btn" id="clearChat">清空对话</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg msg-ai">
+                <div class="msg-avatar">智</div>
+                <div class="msg-bubble">你好呀！我是智学伴，你的学习答疑助手。<br>有什么知识点没弄懂？尽管问我，我会用最容易理解的方式讲给你听 ✦</div>
+              </div>
+            </div>
+            <div class="chat-suggest" id="chatSuggest">
+              <button class="suggest-chip">用大白话解释贝叶斯公式</button>
+              <button class="suggest-chip">什么是机器学习中的过拟合？</button>
+              <button class="suggest-chip">帮我梳理 PDEs 的解题步骤</button>
+            </div>
+            <div class="chat-input-row">
+              <div class="input-wrap">
+                <button class="cam-btn" id="camBtn" title="拍照 / 上传图片">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+                </button>
+                <button class="cam-btn mic-btn" id="micBtn" title="语音输入：点击开始说话">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="22"></line></svg>
+                </button>
+                <input type="file" id="imageInput" accept="image/*" capture="environment" hidden>
+                <textarea id="chatInput" placeholder="打字、说话或拍照提问…" rows="1"></textarea>
+              </div>
+              <button class="btn btn-primary" id="sendChat">发送</button>
+            </div>
+            <div class="image-preview" id="imagePreview"></div>
+          </div>
+          <div class="side-panel">
+            <div class="side-card">
+              <h4>提问小技巧</h4>
+              <ul class="tip-list">
+                <li>说清楚你的<a>学科和具体问题</a></li>
+                <li>要求"用大白话"或"举例说明"</li>
+                <li>贴出题目原文效果更好</li>
+                <li>追问"我没懂第 2 步"可继续深入</li>
+              </ul>
+            </div>
+            <div class="side-card accent">
+              <h4>提示词模板</h4>
+              <p>系统会为每次提问自动套用经过设计的提示词模板，让回答更贴合学习场景。</p>
+              <button class="text-btn" data-goto="settings">查看模板 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 笔记总结 ---------- -->
+      <section class="view" id="view-notes">
+        <div class="tool-header">
+          <div><h2>笔记总结</h2><p>粘贴课堂笔记，AI 帮你提炼核心要点、构建知识脉络</p></div>
+        </div>
+        <div class="io-layout">
+          <div class="io-card">
+            <div class="io-head"><span>① 输入笔记</span><button class="text-btn" id="clearNotes">清空</button></div>
+            <textarea id="notesInput" class="io-textarea" placeholder="在这里粘贴你的课堂笔记、教材段落或学习资料…"></textarea>
+            <div class="io-foot">
+              <span class="char-count" id="notesCount">0 字</span>
+              <button class="btn btn-primary" id="genNotes">✦ 生成总结</button>
+            </div>
+          </div>
+          <div class="io-card">
+            <div class="io-head"><span>② 总结结果</span><button class="text-btn" id="copyNotes">复制</button></div>
+            <div class="io-result" id="notesResult">
+              <div class="result-empty">点击"生成总结"，重点会显示在这里</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 复习提纲 ---------- -->
+      <section class="view" id="view-outline">
+        <div class="tool-header">
+          <div><h2>复习提纲</h2><p>输入科目与主题，自动生成结构化的复习框架</p></div>
+        </div>
+        <div class="form-card">
+          <div class="form-row">
+            <label>科目名称</label>
+            <input id="outlineSubject" type="text" placeholder="例如：人工智能导论">
+          </div>
+          <div class="form-row">
+            <label>复习主题</label>
+            <input id="outlineTopic" type="text" placeholder="例如：大语言模型与提示词工程">
+          </div>
+          <div class="form-row">
+            <label>详细程度</label>
+            <select id="outlineLevel">
+              <option value="brief">精简（考试速记）</option>
+              <option value="normal" selected>标准（系统复习）</option>
+              <option value="detail">详细（深入分析）</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="genOutline">✦ 生成复习提纲</button>
+        </div>
+        <div class="result-card" id="outlineResult">
+          <div class="result-empty">填写信息后点击生成，复习提纲会显示在这里</div>
+        </div>
+      </section>
+
+      <!-- ---------- 错题精炼 ---------- -->
+      <section class="view" id="view-mistakes">
+        <div class="tool-header">
+          <div><h2>错题精炼</h2><p>把错题交给 AI，逐步解析并归纳考点，举一反三</p></div>
+        </div>
+        <div class="io-layout">
+          <div class="io-card">
+            <div class="io-head"><span>① 输入题目</span><button class="text-btn" id="clearMistake">清空</button></div>
+            <textarea id="mistakeInput" class="io-textarea" placeholder="粘贴错题原文（题干 + 你的答案，可选）…"></textarea>
+            <div class="io-foot">
+              <span class="char-count" id="mistakeCount">0 字</span>
+              <button class="btn btn-primary" id="genMistake">✦ 解析错题</button>
+            </div>
+          </div>
+          <div class="io-card">
+            <div class="io-head"><span>② 精炼结果</span><button class="text-btn" id="copyMistake">复制</button></div>
+            <div class="io-result" id="mistakeResult">
+              <div class="result-empty">点击"解析错题"，逐步讲解会显示在这里</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- 刷题练习 ---------- -->
+      <section class="view" id="view-quiz">
+        <div class="tool-header">
+          <div><h2>刷题练习</h2><p>围绕指定主题生成练习题，即时检验学习效果</p></div>
+        </div>
+        <div class="form-card inline">
+          <div class="form-row"><label>主题</label><input id="quizTopic" type="text" placeholder="例如：神经网络基础"></div>
+          <div class="form-row narrow"><label>题数</label><select id="quizCount"><option>3</option><option selected>5</option><option>10</option></select></div>
+          <button class="btn btn-primary" id="genQuiz">✦ 生成题目</button>
+        </div>
+        <div id="quizArea">
+          <div class="result-card"><div class="result-empty">设置主题后点击生成，练习题会显示在这里</div></div>
+        </div>
+      </section>
+
+      <!-- ---------- 学习记录 ---------- -->
+      <section class="view" id="view-history">
+        <div class="tool-header">
+          <div><h2>学习记录</h2><p>所有提问与生成内容都保存在本地，随时回顾</p></div>
+          <button class="btn btn-ghost" id="exportHistory">导出记录</button>
+        </div>
+        <div class="history-toolbar">
+          <div class="filter-tabs" id="historyTabs">
+            <button class="filter-tab active" data-filter="all">全部</button>
+            <button class="filter-tab" data-filter="chat">问答</button>
+            <button class="filter-tab" data-filter="notes">笔记</button>
+            <button class="filter-tab" data-filter="outline">提纲</button>
+            <button class="filter-tab" data-filter="mistakes">错题</button>
+            <button class="filter-tab" data-filter="quiz">练习</button>
+          </div>
+          <button class="text-btn danger" id="clearHistory">清空全部</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <!-- ---------- 设置 ---------- -->
+      <section class="view" id="view-settings">
+        <div class="tool-header">
+          <div><h2>设置</h2><p>配置大模型接口，或查看系统提示词模板</p></div>
+        </div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>接口配置</h3>
+            <p class="settings-hint">填入兼容 OpenAI 格式的大模型 API 即可切换到真实 AI 模式；留空则使用内置演示模式（功能完整、可正常截图）。</p>
+            <div class="form-row"><label>API 地址</label><input id="cfgEndpoint" type="text" placeholder="https://api.deepseek.com/chat/completions"></div>
+            <div class="form-row"><label>API Key</label><input id="cfgKey" type="password" placeholder="sk-…"></div>
+            <div class="form-row"><label>模型名称</label><input id="cfgModel" type="text" placeholder="deepseek-flash"></div>
+            <div class="settings-actions">
+              <button class="btn btn-primary" id="saveConfig">保存配置</button>
+              <span class="save-status" id="saveStatus"></span>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <strong>自动朗读回答</strong>
+                <p>AI 回复后自动用语音读出来</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="cfgAutoSpeak">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="settings-card api-guide voice-guide">
+            <h3>如何申请 API Key（以 DeepSeek 为例）</h3>
+            <p class="settings-hint">申请完全免费，只需要手机号注册。创建 Key 不花钱，调用才按量计费，充 10 元能用很久。整个过程约 3 分钟。</p>
+            <ol>
+              <li><strong>注册账号</strong>：打开 <kbd>platform.deepseek.com</kbd>，用手机号注册并登录（注意是 developer 平台，不是聊天的 chat.deepseek.com）。</li>
+              <li><strong>创建 API Key</strong>：在左侧菜单找到「API keys」→ 点「创建 API key」→ 起个名字 → 复制那串 <kbd>sk-</kbd> 开头的字符。<strong>它只完整显示这一次，立刻粘贴到下面的输入框</strong>。</li>
+              <li><strong>充值</strong>：在平台「充值」页面充 10 元（微信 / 支付宝），账户有余额才能调用。不用怕浪费，按量扣费，用不完一直留着。</li>
+              <li><strong>填入本页</strong>：API 地址填 <kbd>https://api.deepseek.com/chat/completions</kbd>，API Key 粘贴刚才复制的 <kbd>sk-…</kbd>，模型名称填 <kbd>deepseek-flash</kbd>，然后点「保存配置」。</li>
+              <li><strong>验证</strong>：左下角状态变成「真实 AI 模式」即配置成功。回到「智能问答」随便问一句，能看到针对你问题的具体回答（不再是通用框架）就对了。</li>
+            </ol>
+            <p class="settings-hint" style="margin:12px 0 0">⚠️ <strong>安全提醒</strong>：API Key 相当于支付密码，不要发给别人、不要截图发到网上、不要提交到 GitHub。上传仓库前请清空这里的配置——配置只保存在你自己的浏览器里，不会随代码上传。</p>
+          </div>
+          <div class="settings-card">
+            <h3>提示词模板</h3>
+            <p class="settings-hint">这些模板决定了 AI 如何回答，是本课程设计的重点考察内容。</p>
+            <div class="prompt-preview" id="promptPreview"></div>
+          </div>
+          <div class="settings-card voice-guide">
+            <h3>语音输入说明</h3>
+            <p class="settings-hint">语音输入使用浏览器自带能力，无需安装。若当前环境无法启动，系统会自动切换为「演示识别」，界面流程与真实识别一致，仍可正常演示与截图。</p>
+            <ul>
+              <li><strong>推荐环境</strong>：Chrome / Edge 浏览器，独立窗口打开本地服务（不要用内嵌预览窗口）。</li>
+              <li><strong>麦克风权限</strong>：首次点击麦克风时选择「允许」；若误点拒绝，点地址栏的锁图标重新允许。</li>
+              <li><strong>网络要求</strong>：浏览器语音识别依赖联网服务，国内网络可能无法连接，此时会自动降级为演示识别。</li>
+              <li><strong>备用方案</strong>：Windows 按 <kbd>Win + H</kbd> 打开系统语音输入，可直接把说的话转成文字填进输入框。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- 遮罩（移动端） -->
+<div class="overlay" id="overlay"></div>
+<!-- 提示条 -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="js/cloud-config.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
